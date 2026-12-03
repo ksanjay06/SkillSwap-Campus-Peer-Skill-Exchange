@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matches – SkillSwap</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Skill Matches</h1>
+        <p class="page-subtitle">
+          Review incoming requests, track outgoing ones, and open live chats with accepted partners.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/dashboard.html">Find More Matches</a>
+    </div>
+
+    <div id="matchesAlert" class="alert" role="alert"></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="incoming" type="button">Incoming Requests</button>
+      <button class="tab-btn" data-tab="outgoing" type="button">Outgoing Requests</button>
+      <button class="tab-btn" data-tab="accepted" type="button">Accepted Matches</button>
+    </div>
+
+    <div id="matchesList" class="grid grid-2">
+      <div class="empty-state">Loading matches...</div>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/matches.js"></script>
+</body>
+</html>

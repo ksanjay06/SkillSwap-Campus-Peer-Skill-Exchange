@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile – SkillSwap</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div id="profileAlert" class="alert" role="alert"></div>
+
+    <section class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h1 class="page-title" id="profileName">Loading profile...</h1>
+          <p class="page-subtitle" id="profileMeta"></p>
+        </div>
+        <div id="profileRatingSummary" class="chip chip-teach" style="font-size:0.95rem;">
+          No ratings yet
+        </div>
+      </div>
+
+      <p id="profileBio" style="margin-top:0.9rem; color:var(--text);"></p>
+    </section>
+
+    <div class="grid grid-2" style="margin-bottom:1.25rem;">
+      <section class="card" style="margin-top:0;">
+        <h2 style="font-size:1.1rem; color:var(--teal-800); margin-bottom:0.75rem;">
+          Skills Taught
+        </h2>
+        <div id="profileTeach" class="chip-list">
+          <div class="empty-state" style="width:100%;">No teaching skills listed.</div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:0;">
+        <h2 style="font-size:1.1rem; color:var(--teal-800); margin-bottom:0.75rem;">
+          Skills Wanted
+        </h2>
+        <div id="profileLearn" class="chip-list">
+          <div class="empty-state" style="width:100%;">No learning goals listed.</div>
+        </div>
+      </section>
+    </div>
+
+    <section id="editProfileCard" class="card" style="display:none; margin-bottom:1.25rem;">
+      <h2 style="font-size:1.15rem; color:var(--teal-800); margin-bottom:0.75rem;">
+        Edit My Profile
+      </h2>
+      <div id="editProfileAlert" class="alert" role="alert"></div>
+      <form id="editProfileForm" novalidate>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="editName">Full Name</label>
+            <input id="editName" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="editDepartment">Department</label>
+            <input id="editDepartment" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="editYear">Year of Study</label>
+            <select id="editYear" required>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editBio">Bio</label>
+          <textarea id="editBio" rows="3" maxlength="500" placeholder="Tell campus peers what you enjoy teaching and learning..."></textarea>
+        </div>
+        <button id="saveProfileBtn" type="submit" class="btn btn-primary">Save Profile</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:1.15rem; color:var(--teal-800); margin-bottom:0.75rem;">
+        Recent Reviews
+      </h2>
+      <div id="reviewsList" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div class="empty-state">No reviews yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

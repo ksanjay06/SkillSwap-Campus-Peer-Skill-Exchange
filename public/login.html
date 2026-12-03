@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – SkillSwap</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge">SkillSwap</span>
+        <span>Campus Exchange</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="/register.html">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-container">
+    <div class="card">
+      <h1 class="page-title" style="margin-bottom: 0.25rem;">Welcome Back</h1>
+      <p class="page-subtitle" style="margin-bottom: 1.25rem;">
+        Sign in with your SkillSwap email and password.
+      </p>
+
+      <div id="loginAlert" class="alert" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email ID</label>
+          <input id="email" name="email" type="email" placeholder="you@college.edu" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Your password" required />
+        </div>
+
+        <button id="loginBtn" type="submit" class="btn btn-primary btn-block">
+          Sign In
+        </button>
+      </form>
+
+      <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem; color: var(--muted);">
+        New student? <a href="/register.html">Create your account</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

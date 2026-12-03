@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sessions – SkillSwap</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Skill Sessions</h1>
+        <p class="page-subtitle">
+          Confirm session proposals, track upcoming swaps, mark sessions complete, and leave ratings.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/matches.html?tab=accepted">Accepted Matches</a>
+    </div>
+
+    <div id="sessionsAlert" class="alert" role="alert"></div>
+
+    <div id="sessionsList" class="grid grid-2">
+      <div class="empty-state" style="grid-column:1 / -1;">Loading sessions...</div>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/sessions.js"></script>
+</body>
+</html>

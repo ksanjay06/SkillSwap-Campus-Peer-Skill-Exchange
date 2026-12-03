@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SkillSwap</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="welcomeHeading">Dashboard</h1>
+        <p class="page-subtitle" id="userMeta">Loading your campus profile...</p>
+      </div>
+      <a class="btn btn-primary" href="/my-skills.html">+ Manage My Skills</a>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 1.5rem;">
+      <div class="card">
+        <div style="color: var(--muted); font-size: 0.9rem;">Pending Incoming Requests</div>
+        <div id="pendingCount" style="font-size: 1.8rem; font-weight: 700; color: var(--teal-700);">0</div>
+      </div>
+      <div class="card">
+        <div style="color: var(--muted); font-size: 0.9rem;">Upcoming Sessions</div>
+        <div id="sessionsCount" style="font-size: 1.8rem; font-weight: 700; color: var(--teal-700);">0</div>
+      </div>
+      <div class="card">
+        <div style="color: var(--muted); font-size: 0.9rem;">Unread Notifications</div>
+        <div id="unreadCount" style="font-size: 1.8rem; font-weight: 700; color: var(--teal-700);">0</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2 style="font-size: 1.2rem; color: var(--teal-800); margin-bottom: 0.75rem;">
+        Suggested Peer Matches
+      </h2>
+      <div id="suggestionsContainer" class="empty-state">
+        No suggestions yet - add skills you can teach and want to learn.
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

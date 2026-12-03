@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Chat – SkillSwap</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="chatTitle">Match Chat</h1>
+        <p class="page-subtitle" id="chatSubtitle">Connecting to live chat...</p>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a class="btn btn-secondary" href="/matches.html?tab=accepted">Back to Matches</a>
+      </div>
+    </div>
+
+    <div id="chatAlert" class="alert" role="alert"></div>
+
+    <div id="chatWorkspace" class="grid grid-2" style="display:none; align-items:start;">
+      <section id="chatCard" class="card chat-card" style="margin-top:0;">
+        <div id="chatMessages" class="chat-messages">
+          <div class="empty-state">No messages yet. Say hello and plan your skill swap!</div>
+        </div>
+
+        <form id="chatForm" class="chat-form" novalidate>
+          <div style="flex:1;">
+            <input
+              id="messageInput"
+              type="text"
+              maxlength="1000"
+              placeholder="Type a message (max 1000 characters)..."
+              autocomplete="off"
+              required
+            />
+          </div>
+          <button id="sendMsgBtn" type="submit" class="btn btn-primary">Send</button>
+        </form>
+        <div class="field-hint" style="margin-top:0.35rem;">
+          <span id="charCount">0</span> / 1000 characters
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:0;">
+        <h2 style="font-size:1.15rem; color:var(--teal-800); margin-bottom:0.75rem;">
+          Propose a Session
+        </h2>
+        <div id="sessionFormAlert" class="alert" role="alert"></div>
+        <form id="proposeSessionForm" novalidate>
+          <div class="form-group">
+            <label for="sessionSkill">Skill</label>
+            <select id="sessionSkill" required></select>
+          </div>
+          <div class="form-group">
+            <label for="sessionTeacher">Who will teach?</label>
+            <select id="sessionTeacher" required></select>
+          </div>
+          <div class="form-group">
+            <label for="sessionDateTime">Date & Time</label>
+            <input id="sessionDateTime" type="datetime-local" required />
+          </div>
+          <div class="form-group">
+            <label for="sessionMode">Mode</label>
+            <select id="sessionMode" required>
+              <option value="in_person">In Person (Campus)</option>
+              <option value="online">Online (Video Call)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sessionLocation">Location or Meeting Link</label>
+            <input
+              id="sessionLocation"
+              type="text"
+              maxlength="250"
+              placeholder="e.g. Library Room 204 or https://meet.google.com/..."
+              required
+            />
+          </div>
+          <button id="proposeSessionBtn" type="submit" class="btn btn-primary btn-block">
+            Propose Session
+          </button>
+        </form>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1.25rem 0;" />
+        <h3 style="font-size:1rem; color:var(--teal-800); margin-bottom:0.5rem;">
+          Match Sessions
+        </h3>
+        <div id="matchSessionsList" style="display:flex; flex-direction:column; gap:0.65rem;">
+          <div class="empty-state" style="padding:1rem;">No sessions proposed yet.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>
